@@ -1,10 +1,10 @@
-﻿# Controle de disponibilidade de baterias
+# Controle de disponibilidade de baterias
 
-App estático para publicar no GitHub Pages. Registra bloqueios e desbloqueios de 480 painéis, mantém histórico, calcula disponibilidade, mostra uma carta de controle e imprime o relatório geral.
+App estático para publicar no GitHub Pages. Registra bloqueios e desbloqueios de 480 painéis, mantém histórico, calcula disponibilidade, mostra gráficos interativos de CEP/BI e permite salvar e consultar um retrato diário dos bloqueios.
 
 ## Publicar no GitHub Pages
 
-1. Copie o conteúdo desta pasta para a raiz do repositório GitHub que publica `Controle-de-baterias-3`.
+1. Copie o conteúdo desta pasta para a raiz do repositório GitHub que publica `Controle-de-baterias-4`.
 2. Siga a configuração do Firebase abaixo antes de publicar. O arquivo `firebase-config.js` está com valores de exemplo e precisa receber as informações do seu projeto.
 3. Envie os arquivos ao GitHub. O Pages deve servir o `index.html` pela raiz.
 
@@ -38,4 +38,5 @@ O Firebase guarda o estado atual e o histórico de bloqueios/desbloqueios. As re
 - A carta exibe a disponibilidade média diária das 12 baterias. Limites de controle = média da série ± 3 desvios padrão, limitados a 0% e 100%.
 - O histórico começa a registrar as movimentações após esta versão. Registros já existentes podem mostrar a data inicial do bloqueio, mas datas antigas de desbloqueio não são recuperáveis.
 
-Sem configurar e autenticar o Firebase, o app mantém o funcionamento local no navegador. Para sincronização entre dispositivos e operadores autorizados, configure o Firebase e entre na conta. Use **Desbloquear** para que a saída apareça no histórico; “Limpar bateria selecionada” remove todos os painéis da bateria.
+Sem configurar e autenticar o Firebase, o app mantém o funcionamento local no navegador. Para sincronização entre dispositivos e operadores autorizados, configure o Firebase e entre na conta. Use **Desbloquear** para que a saída apareça no histórico; **Limpar bateria selecionada** limpa uma bateria e **Limpar todos os painéis bloqueados** limpa o conjunto inteiro. **Registrar bloqueios do dia** salva um retrato único dos bloqueios ativos na data selecionada; um novo registro na mesma data substitui o retrato anterior. A aba **Consulta diária** permite filtrar e explorar esses registros em gráficos e resumos.
+
