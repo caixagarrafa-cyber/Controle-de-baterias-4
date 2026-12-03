@@ -1,6 +1,8 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false
+    "availabilityApp": {
+      ".read": "auth != null && auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3'",
+      ".write": "auth != null && auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3'"
+    }
   }
 }
