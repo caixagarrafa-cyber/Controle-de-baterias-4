@@ -1,8 +1,13 @@
 {
   "rules": {
+    "authorizedUsers": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3'"
+      }
+    },
     "availabilityApp": {
-      ".read": "auth != null && auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3'",
-      ".write": "auth != null && auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3'"
+      ".read": "auth != null && (auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3' || root.child('authorizedUsers').child(auth.uid).val() === true)",
+      ".write": "auth != null && (auth.uid === 'ixhvzlXNMJXWkkjD6lZjRMj7a0A3' || root.child('authorizedUsers').child(auth.uid).val() === true)"
     }
   }
 }
