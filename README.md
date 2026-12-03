@@ -4,18 +4,16 @@ App estático para publicar no GitHub Pages. Registra bloqueios e desbloqueios d
 
 ## Firebase configurado
 
-O projeto Firebase `controle-de-baterias-99c69` está configurado com app Web, Authentication por e-mail/senha e Realtime Database em `us-central1`. O acesso a `availabilityApp` está limitado ao UID do operador cadastrado nas regras; usuários não autenticados e outras contas não podem ler ou gravar os dados.
+O projeto Firebase `controle-de-baterias-99c69` usa app Web, Authentication por e-mail/senha e Realtime Database em `us-central1`. O banco restringe leitura e gravação ao administrador e aos usuários autorizados por ele.
 
-Para usar a sincronização, abra o site publicado e entre com o e-mail e a senha da conta operador criada no Firebase Authentication.
-
-**Operadores adicionais:** adicione cada UID autorizado explicitamente nas regras de leitura e gravação. Não use `auth != null` sozinho, pois isso permitiria que qualquer usuário autenticado alterasse os registros.
+Entre no app com a conta administradora para ver **Registrar novo usuário**. Informe o e-mail e defina uma senha para a nova conta. O app cria a conta no Firebase Authentication e autoriza o UID recém-criado no Realtime Database. O cadastro é restrito ao UID administrador especificado nas regras, para evitar que qualquer pessoa que abra o site autorize contas.
 
 ## Arquivos
 
 - `index.html`: interface e mapa dos painéis.
-- `enhancements.js`: histórico, estatísticas, carta de controle, relatório e sincronização Firebase.
+- `enhancements.js`: histórico, estatísticas, carta de controle, relatório, sincronização Firebase e cadastro administrativo de usuários.
 - `firebase-config.js`: configuração pública do app Web Firebase.
-- `database.rules.json`: regras do Realtime Database, limitadas ao operador.
+- `database.rules.json`: regras do Realtime Database; somente o administrador pode incluir UIDs autorizados.
 - `firebase.json`: configuração opcional para publicar regras/hosting pelo Firebase CLI.
 
 ## Indicadores
